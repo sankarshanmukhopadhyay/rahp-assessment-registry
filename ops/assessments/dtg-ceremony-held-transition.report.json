@@ -1,0 +1,80 @@
+{
+  "schema": "rahp-explanatory-report/v1",
+  "assessment_id": "rahp:b992b9deb6d392d4600a",
+  "result_sha256": "56ce2cb7fa6d7b77edd48d245419583127a0385f3320b24edd6c1a01573694fe",
+  "outcome": "INDETERMINATE",
+  "source_pins": [
+    {
+      "repository": "trustoverip/dtgwg-trust-tasks-spec",
+      "revision": "26597aabe1406b9ed8035ff264cc6eadef6149f8"
+    }
+  ],
+  "scope_note": "Source-level normative review of verdict rules 2–6, not confirmed implementation defects. Illustrative community scenarios; no observed harm, independent review or runtime verification. Mitigations describe existing normative controls and identified additional operational practices; effectiveness unverified. Source examination: Registry PR #133; canonical run 49724651207. Registry #132 remains open.",
+  "findings": [
+    {
+      "id": "DTG-0003-R1",
+      "evidence_status": "source_review",
+      "evidence_refs": [],
+      "harm_status": "potential",
+      "mitigation_status": "existing_control",
+      "finding": "R1 — An approval is not permission to act (rule 2; DTG-0003-R1). Stronger specification protection; enforcement unverified.",
+      "practical_meaning": "A moderator approves a request for administrator access. The system must still evaluate the applicable policy using that approval as verified evidence. The approval alone does not grant access.",
+      "risk_and_harm": "Authorization risk. An outdated approval, an approval from the wrong person, or one that no longer satisfies the policy could lead to someone gaining access to members' records or administrative powers without legitimate authority.",
+      "mitigation": "Verify that the decision comes from the designated approver and belongs to this request. Reevaluate policy with the verified decision, including a verified decline. Do not perform the action unless the resulting verdict allows it.",
+      "verification": "Show that a valid approval can lead to an authorized grant, but an approval for the wrong request, an unverified approver or a subsequent policy denial cannot grant access.",
+      "accountability": "Registry #132 coordinates evidence; implementation and deployment owners demonstrate enforcement; applicable governing authority defines policy and remedies. Reassess on relevant source, implementation, policy or evidence change."
+    },
+    {
+      "id": "DTG-0003-R2",
+      "evidence_status": "source_review",
+      "evidence_refs": [],
+      "harm_status": "potential",
+      "mitigation_status": "existing_control",
+      "finding": "R2 — Evidence must belong to the right request and person (rule 3; DTG-0003-R2). Stronger specification protection; enforcement unverified.",
+      "practical_meaning": "Two applicants have pending membership requests. A proof supplied by one applicant must not satisfy the other applicant's request merely because the requests share a conversation identifier.",
+      "risk_and_harm": "Identity and evidence-misattribution risk. Someone could receive membership or access on the strength of another person's evidence; the other person might also be wrongly associated with a decision they did not authorize.",
+      "mitigation": "Match evidence to the specific held exchange and verified supplying party (the original requester or a party designated by policy). Preserve nested exchange relationships and distinguish repeated rounds. Evidence that does not match must not satisfy the hold.",
+      "verification": "Demonstrate correct association for legitimate submissions, and no cross-request satisfaction when thread identifiers collide, issuers differ or nested exchanges refer to another request.",
+      "accountability": "Registry #132 coordinates evidence; implementation and deployment owners demonstrate enforcement; applicable governing authority defines policy and remedies. Reassess on relevant source, implementation, policy or evidence change."
+    },
+    {
+      "id": "DTG-0003-R3",
+      "evidence_status": "source_review",
+      "evidence_refs": [],
+      "harm_status": "potential",
+      "mitigation_status": "existing_control",
+      "finding": "R3 — Unable to verify does not automatically mean denied (rule 4; DTG-0003-R3). Clearer specification protection; enforcement unverified.",
+      "practical_meaning": "A membership service cannot retrieve a credential needed to decide an application. That is different from determining that the applicant is ineligible. An explicit policy may define how missing supporting evidence is treated; absent such a rule, uncertainty must not be disguised as a decision.",
+      "risk_and_harm": "Fairness, availability and accountability risk. A legitimate applicant could be incorrectly refused access, blamed for a service failure or left without a meaningful route to retry or challenge the outcome. Conversely, unavailable evidence must not silently become permission.",
+      "mitigation": "Preserve the distinction between failed verification, an undetermined externally sourced fact, an unavailable internal dependency and an actual policy verdict. Communicate the appropriate outcome and provide a proportionate retry or review route where applicable, without disclosing sensitive information.",
+      "verification": "Simulate unavailable external evidence, failed internal services, invalid evidence and explicit missing-evidence policies. Verify the correct response and absence of unauthorized effects in each case.",
+      "accountability": "Registry #132 coordinates evidence; implementation and deployment owners demonstrate enforcement; applicable governing authority defines policy and remedies. Reassess on relevant source, implementation, policy or evidence change."
+    },
+    {
+      "id": "DTG-0003-R4",
+      "evidence_status": "source_review",
+      "evidence_refs": [],
+      "harm_status": "potential",
+      "mitigation_status": "existing_control",
+      "finding": "R4 — A waiting request must have a coherent lifecycle (rule 5; DTG-0003-R4). Clearer specification protection; enforcement unverified.",
+      "practical_meaning": "An accepted application is awaiting further evidence. The original submission's acceptance deadline is not necessarily the deadline for the pending review. If the review is later abandoned, resending the same document must not silently restart it.",
+      "risk_and_harm": "Delayed or duplicate action risk. A legitimate applicant could lose a valid pending review because the wrong deadline was applied. Alternatively, an abandoned request could unexpectedly grant access later, against the expectations of the applicant or community.",
+      "mitigation": "Distinguish the acceptance window from any policy-defined hold lifetime. Record cancellation and preserve duplicate detection. Require a new document for a new decision after abandonment; communicate the status of pending or cancelled work.",
+      "verification": "Show that valid evidence can resume a still-open hold after the original acceptance deadline, that policy-defined expiry is respected, and that resending an abandoned request does not create a new decision or effect.",
+      "accountability": "Registry #132 coordinates evidence; implementation and deployment owners demonstrate enforcement; applicable governing authority defines policy and remedies. Reassess on relevant source, implementation, policy or evidence change."
+    },
+    {
+      "id": "DTG-0003-R5",
+      "evidence_status": "source_review",
+      "evidence_refs": [],
+      "harm_status": "potential",
+      "mitigation_status": "existing_control",
+      "finding": "R5 — Permission can change while work is underway (rule 6; DTG-0003-R5). Stronger specification protection; enforcement unverified.",
+      "practical_meaning": "A service is carrying out an approved multi-step operation, such as granting a role and then sharing protected records. The person's authority is withdrawn after the first action. The service must not perform the next action on the strength of its earlier approval.",
+      "risk_and_harm": "Stale authority and partial-execution risk. Further disclosures or changes may occur after permission has been lost. If the service conceals what already happened, affected people and operators may be unable to identify exposure, recover or seek redress.",
+      "mitigation": "Recheck applicable authority before each effect and stop on a non-allow verdict. Accurately report effects already completed when cancellation requires it. Where appropriate, provide a separately governed recovery or remediation process; do not assume that completed effects can be reversed or that a multi-party ceremony is globally atomic.",
+      "verification": "Change authority between two effects in an actual consumer. Verify that the second effect does not occur, that the outcome accurately reports the first effect, and that a fresh decision requires a new document.",
+      "accountability": "Registry #132 coordinates evidence; implementation and deployment owners demonstrate enforcement; applicable governing authority defines policy and remedies. Reassess on relevant source, implementation, policy or evidence change."
+    }
+  ]
+}

@@ -4,6 +4,8 @@ on:
     paths:
       - '.github/workflows/registry-canonical-assessment.yml'
       - 'ops/assessments/**'
+      - 'scripts/qualify_explanatory_report.py'
+      - 'tests/test_explanatory_reporting.py'
       - 'cases/dtg/ceremony-held-transition-2026-11.json'
       - 'scripts/bind_monitored_execution.py'
       - 'tests/test_monitored_execution_binding.py'
@@ -31,6 +33,8 @@ on:
     paths:
       - '.github/workflows/registry-canonical-assessment.yml'
       - 'ops/assessments/**'
+      - 'scripts/qualify_explanatory_report.py'
+      - 'tests/test_explanatory_reporting.py'
       - 'cases/dtg/ceremony-held-transition-2026-11.json'
       - 'scripts/bind_monitored_execution.py'
       - 'tests/test_monitored_execution_binding.py'
@@ -230,6 +234,24 @@ jobs:
             --result build/registry-assessment/ceremony-result.json \
             --toolkit-revision "$expected" \
             --out build/registry-assessment/ceremony-binding.json
+      - name: Checkout accepted reporting contract without changing engine pin
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: sankarshanmukhopadhyay/rahp-toolkit
+          ref: fcf5cbe16809318b6f3375609bc307fa0c04e611
+          path: toolkit-reporting
+          persist-credentials: false
+      - name: Require evidence-bound explanatory report for ceremony publication
+        run: |
+          python3 scripts/qualify_explanatory_report.py \
+            --case cases/dtg/ceremony-held-transition-2026-11.json \
+            --spec ops/assessments/dtg-ceremony-held-transition.spec.json \
+            --result build/registry-assessment/ceremony-result.json \
+            --binding build/registry-assessment/ceremony-binding.json \
+            --report ops/assessments/dtg-ceremony-held-transition.report.json \
+            --toolkit toolkit-reporting \
+            --out build/registry-assessment/ceremony-explanatory-report.md
+          cp ops/assessments/dtg-ceremony-held-transition.report.json build/registry-assessment/ceremony-explanatory-report.json
       - name: Retain source-pinned indeterminate run and receipt
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
