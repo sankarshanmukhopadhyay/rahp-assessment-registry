@@ -8,51 +8,59 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import urllib.error
 import urllib.request
 from pathlib import Path
 
 TOOLKIT = "sankarshanmukhopadhyay/rahp-toolkit"
 API = "https://api.github.com/repos/" + TOOLKIT + "/actions/workflows"
+from registry_monitored_intake import (
+    CURRENT_WRITER_WORKFLOWS, RETIRED_WRITER_WORKFLOWS,
+    MonitoredAdmissionError, verify_registration_exclusion,
+)
+
 REPLACEMENTS = (
-    ".github/workflows/dtg-materiality-main.yml",
-    ".github/workflows/instance-monitor-main.yml",
+    ".github/workflows/registry-observe-materiality.yml",
+    ".github/workflows/registry-observe-instance.yml",
+    ".github/workflows/dtg-assurance-reconcile.yml",
+    ".github/workflows/dpip-lifecycle.yml",
+    ".github/workflows/review-workers.yml",
 )
-LEGACY = (
-    (343470013, ".github/workflows/dtg-portfolio-materiality-handoff.yml"),
-    (334033746, ".github/workflows/instance-watch.yml"),
-)
-DISABLED = frozenset({"disabled_manually", "deleted"})
 
 
 class RegistrationError(ValueError):
     pass
 
 
-def verify(inventory, lookup):
-    if not isinstance(inventory, dict) or not isinstance(inventory.get("workflows"), list):
-        raise RegistrationError("live workflow listing unavailable")
+def verify(fetch_inventory):
+    """Verify observers and excluded writers against one complete inventory."""
+    observed = []
+    def capture(url):
+        response = fetch_inventory(url)
+        if isinstance(response, dict) and isinstance(response.get("workflows"), list):
+            observed.extend(response["workflows"])
+        return response
+    try:
+        retired = verify_registration_exclusion(capture)
+    except MonitoredAdmissionError as exc:
+        raise RegistrationError(str(exc)) from exc
+    ids = [row.get("id") for row in observed if isinstance(row, dict)]
+    if (len(ids) != len(observed) or any(type(i) is not int or i < 1 for i in ids)
+            or len(set(ids)) != len(ids)):
+        raise RegistrationError("invalid or repeated workflow registration identity")
     replacements = []
     for path in REPLACEMENTS:
-        matches = [row for row in inventory["workflows"]
-                   if isinstance(row, dict) and row.get("path") == path]
-        if (len(matches) != 1 or matches[0].get("state") != "active"
-                or type(matches[0].get("id")) is not int):
-            raise RegistrationError("replacement missing, ambiguous or not active: " + path)
+        matches = [row for row in observed if row.get("path") == path]
+        if len(matches) != 1 or matches[0].get("state") != "active":
+            raise RegistrationError("observer/consumer missing, ambiguous or not active: " + path)
         replacements.append({"id": matches[0]["id"], "path": path, "state": "active"})
-    retired = []
-    for workflow_id, path in LEGACY:
-        record = lookup(workflow_id)
-        if (not isinstance(record, dict) or record.get("id") != workflow_id
-                or record.get("path") != path or record.get("state") not in DISABLED):
-            raise RegistrationError("legacy registration still active or mismatched: " + path)
-        retired.append({"id": workflow_id, "path": path, "state": record["state"]})
     return {
         "schema": "rahp-registry-independent-toolkit-registration-check/v1",
         "toolkit": TOOLKIT,
         "replacement_registrations": replacements,
-        "retired_legacy_registrations": retired,
+        "retired_legacy_registrations": [row for row in retired if row["path"] in RETIRED_WRITER_WORKFLOWS],
+        "absent_legacy_registrations": sorted(RETIRED_WRITER_WORKFLOWS - {row["path"] for row in retired}),
+        "disabled_external_writer_registrations": [row for row in retired if row["path"] in CURRENT_WRITER_WORKFLOWS],
         "legacy_registration_retirement_verified": True,
         "historical_dispatch_denial_observed": False,
         "toolkit_external_case_publication_exclusive": False,
@@ -80,11 +88,10 @@ def main() -> int:
     args = parser.parse_args()
     # GitHub's public workflow listing supports unauthenticated reads for
     # public Toolkit; a Registry-scoped token does not confer Toolkit rights.
-    report = verify(fetch(API + "?per_page=100"),
-                    lambda workflow_id: fetch(API + "/" + str(workflow_id)))
+    report = verify(fetch)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(report, sort_keys=True, indent=2) + "\n")
-    print("PASS independently verified two retired Toolkit registrations and two live replacements")
+    print("PASS verified disabled external writers, retired predecessors and active observers/consumers")
     print("No dispatch-denial or general case-owner cutover claim")
     return 0
 
