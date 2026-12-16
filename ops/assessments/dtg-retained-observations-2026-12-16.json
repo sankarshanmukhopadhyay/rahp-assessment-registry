@@ -1,0 +1,242 @@
+{
+  "schema": "rahp-registry-retained-observation-triage/v1",
+  "reviewed_on": "2026-12-16",
+  "evidence_class": "accepted_monitor_records_source_screening",
+  "assurance_determination": "not_assessed",
+  "independent_review": false,
+  "admission_authorized": false,
+  "epochs": [
+    {
+      "id": "gha-46437897794-1",
+      "toolkit_revision": "1ccbd1c27dd4e168a4801ab95614169e548d4efd",
+      "expected_event_ids": [
+        "35df95b7a575eb86f8e9",
+        "8f76ebd849eb091980d9",
+        "5e2675f941ffe51447d9",
+        "22588c0d19804af41ff1"
+      ],
+      "observations": [
+        {
+          "event_id": "35df95b7a575eb86f8e9",
+          "routing_key": "dtg:repository:trustoverip/dtgwg-trust-tasks-tf",
+          "repository": "trustoverip/dtgwg-trust-tasks-tf",
+          "previous_revision": "ccb265eeb37b2f5d5c09ab1db56c897f147df0fc",
+          "revision": "3d878218cf39b53b64a50c15234bf21bfe11103d",
+          "event_class": "assessment-required",
+          "disposition": "reassessment_candidate",
+          "rationale": "TSP 1.0, nullable payload distinctions and received-payload validation change compatibility and acceptance semantics.",
+          "related_issues": [
+            "registry#88",
+            "toolkit#620",
+            "toolkit#1174"
+          ],
+          "classification_owner": "https://github.com/sankarshanmukhopadhyay/rahp-assessment-registry/issues/77",
+          "falsifier": "Test omitted/null/empty and unknown critical extensions on actual typed consumers; reject draft transport or incompatible binding without effects.",
+          "case_admitted": false,
+          "runtime_reproduced": false
+        },
+        {
+          "event_id": "8f76ebd849eb091980d9",
+          "routing_key": "dtg:classification:trustoverip/dtgwg-rahp-tf",
+          "repository": "trustoverip/dtgwg-rahp-tf",
+          "previous_revision": "8f6be0638fc1932abe5713263e26fee3929be147",
+          "revision": "a8f0e5aa8049ec65fa1723f80c96ec20b7cd22d7",
+          "event_class": "change-triage",
+          "disposition": "governance_review",
+          "rationale": "Risk acceptance proposal and advisory documentary gate alter methodology evidence, not an authorization grant.",
+          "related_issues": [
+            "registry#77",
+            "upstream:trustoverip/dtgwg-rahp-tf#44"
+          ],
+          "classification_owner": "https://github.com/sankarshanmukhopadhyay/rahp-assessment-registry/issues/77",
+          "falsifier": "Check critical non-waivable severity, actor competence, scope and expired decisions; distinguish documentary checks from actual acceptance.",
+          "case_admitted": false,
+          "runtime_reproduced": false
+        },
+        {
+          "event_id": "5e2675f941ffe51447d9",
+          "routing_key": "dtg:repository:OpenVTC/openvtc",
+          "repository": "OpenVTC/openvtc",
+          "previous_revision": "4714c50f745ec5a9fd8a6f81f0f1378203a006b4",
+          "revision": "33dcf9ab42f5cc424cb033343ce4d4c046e04beb",
+          "event_class": "assessment-required",
+          "disposition": "reassessment_candidate",
+          "rationale": "Device registration binding and embedded VTA setup change composition and local trust boundaries.",
+          "related_issues": [
+            "registry#77",
+            "toolkit#899"
+          ],
+          "classification_owner": "https://github.com/sankarshanmukhopadhyay/rahp-assessment-registry/issues/77",
+          "falsifier": "Wrong device, wrong VTA, stale binding and partial initialization must not confer authority.",
+          "case_admitted": false,
+          "runtime_reproduced": false
+        },
+        {
+          "event_id": "22588c0d19804af41ff1",
+          "routing_key": "dtg:repository:OpenVTC/verifiable-trust-infrastructure",
+          "repository": "OpenVTC/verifiable-trust-infrastructure",
+          "previous_revision": "0366ad0b3ce4604d2b4cd634cb93486c12dcff03",
+          "revision": "884c15d9ff01cb469cdcb9d1872608aef3ed94b7",
+          "event_class": "assessment-required",
+          "disposition": "decomposition_required",
+          "rationale": "Embedded VTA, HCP, calendars, operation budgets and dependent transport changes introduce multiple distinct obligations.",
+          "related_issues": [
+            "registry#77",
+            "toolkit#1194",
+            "toolkit#1197",
+            "toolkit#1196"
+          ],
+          "classification_owner": "https://github.com/sankarshanmukhopadhyay/rahp-assessment-registry/issues/77",
+          "falsifier": "Separate consent and purpose, custody and authorization; exercise actual receiver with exhausted budget and revoked grant.",
+          "case_admitted": false,
+          "runtime_reproduced": false
+        }
+      ]
+    },
+    {
+      "id": "gha-49721181412-1",
+      "toolkit_revision": "e4f894c39885e2b5507652c5b2907a48d2c42361",
+      "expected_event_ids": [
+        "10a3f0ceccc9dc37a738",
+        "535c621f10d3d2d711f6",
+        "3a5af28a84925f85ad65",
+        "07e9c849e7aa0b4435c0",
+        "c509167f6d45e4f16431",
+        "9f4f32eb42c417d8cda5",
+        "edfa97ca9c7699f5c57b"
+      ],
+      "observations": [
+        {
+          "event_id": "10a3f0ceccc9dc37a738",
+          "routing_key": "dtg:repository:trustoverip/dtgwg-trust-tasks-tf",
+          "repository": "trustoverip/dtgwg-trust-tasks-tf",
+          "previous_revision": "3d878218cf39b53b64a50c15234bf21bfe11103d",
+          "revision": "72b57266cd3280dc431b4de696da9f8e4a183338",
+          "event_class": "assessment-required",
+          "disposition": "reassessment_candidate",
+          "rationale": "HCP grant expiry, standing confirmation and delivery identifiers affect authorization and cross-runtime compatibility.",
+          "related_issues": [
+            "registry#88",
+            "toolkit#1194",
+            "toolkit#1197",
+            "toolkit#836"
+          ],
+          "classification_owner": "https://github.com/sankarshanmukhopadhyay/rahp-assessment-registry/issues/77",
+          "falsifier": "Reject expired grant, producer substitution and replay across transport; separate delivery receipt from execution outcome.",
+          "case_admitted": false,
+          "runtime_reproduced": false
+        },
+        {
+          "event_id": "535c621f10d3d2d711f6",
+          "routing_key": "dtg:repository:trustoverip/dtgwg-general",
+          "repository": "trustoverip/dtgwg-general",
+          "previous_revision": "610df666e0a237b109c3ed6656181f9d3479a45f",
+          "revision": "987bcaceba5ef6f2fc1b896ffc23c02db6f97d64",
+          "event_class": "assessment-required",
+          "disposition": "governance_review",
+          "rationale": "Terminology alignment proposal and register are coordination inputs, not adopted normative changes.",
+          "related_issues": [
+            "registry#77"
+          ],
+          "classification_owner": "https://github.com/sankarshanmukhopadhyay/rahp-assessment-registry/issues/77",
+          "falsifier": "Trace contested terms to authoritative specifications and actual adoption before changing assessment vocabulary.",
+          "case_admitted": false,
+          "runtime_reproduced": false
+        },
+        {
+          "event_id": "3a5af28a84925f85ad65",
+          "routing_key": "dtg:repository:trustoverip/dtgwg-cred-spec",
+          "repository": "trustoverip/dtgwg-cred-spec",
+          "previous_revision": "3fbaeb6083e4efe39d15e3cf068a404ebbdcd96f",
+          "revision": "7321f59555bc41713ed8bd23e682ba7c44c5d887",
+          "event_class": "assessment-required",
+          "disposition": "publication_integrity_screen",
+          "rationale": "Two setup-node workflow changes, no observed normative text delta.",
+          "related_issues": [
+            "registry#77"
+          ],
+          "classification_owner": "https://github.com/sankarshanmukhopadhyay/rahp-assessment-registry/issues/77",
+          "falsifier": "Compare pinned action and build output/provenance; do not infer unchanged publication integrity from source-only screening.",
+          "case_admitted": false,
+          "runtime_reproduced": false
+        },
+        {
+          "event_id": "07e9c849e7aa0b4435c0",
+          "routing_key": "dtg:classification:trustoverip/dtgwg-rahp-tf",
+          "repository": "trustoverip/dtgwg-rahp-tf",
+          "previous_revision": "a8f0e5aa8049ec65fa1723f80c96ec20b7cd22d7",
+          "revision": "2548046ecc24fe92f89589e8fc1ee314f254f2a2",
+          "event_class": "change-triage",
+          "disposition": "provenance_review",
+          "rationale": "README and archived migration workbook provenance; distinct from earlier substantive risk-acceptance epoch.",
+          "related_issues": [
+            "registry#77"
+          ],
+          "classification_owner": "https://github.com/sankarshanmukhopadhyay/rahp-assessment-registry/issues/77",
+          "falsifier": "Check archive digest and authoritative corpus mapping; do not treat archival copy as new operative policy.",
+          "case_admitted": false,
+          "runtime_reproduced": false
+        },
+        {
+          "event_id": "c509167f6d45e4f16431",
+          "routing_key": "dtg:repository:OpenVTC/dtg-credentials",
+          "repository": "OpenVTC/dtg-credentials",
+          "previous_revision": "e7ce7975ad3a6214aa12a3aff128999644ca108a",
+          "revision": "027de44e3f9e3e3f3d6954deb93a8946a475910e",
+          "event_class": "assessment-required",
+          "disposition": "blocked_active_lineage",
+          "rationale": "Exact-match grant subset checks and parser/constructor limits strengthen source controls; active classification owner conflicts with first intake.",
+          "related_issues": [
+            "toolkit#1239",
+            "registry#77"
+          ],
+          "classification_owner": "https://github.com/sankarshanmukhopadhyay/rahp-toolkit/issues/1239",
+          "falsifier": "Test direct and mutated model paths, over-limit UTF-8, nested chain budget, status freshness and no unauthorized effect at receiver.",
+          "case_admitted": false,
+          "runtime_reproduced": false
+        },
+        {
+          "event_id": "9f4f32eb42c417d8cda5",
+          "routing_key": "dtg:repository:OpenVTC/openvtc",
+          "repository": "OpenVTC/openvtc",
+          "previous_revision": "33dcf9ab42f5cc424cb033343ce4d4c046e04beb",
+          "revision": "5d8b76d3501a91ca8166cf80f7135968b77d7be1",
+          "event_class": "assessment-required",
+          "disposition": "reassessment_candidate",
+          "rationale": "Embedded-to-hosted VTA migration, sender-bound replay, key tombstones and signer rotation change authority continuity.",
+          "related_issues": [
+            "registry#77",
+            "toolkit#1200",
+            "toolkit#642",
+            "toolkit#899"
+          ],
+          "classification_owner": "https://github.com/sankarshanmukhopadhyay/rahp-assessment-registry/issues/77",
+          "falsifier": "Fail closed on interrupted migration, late old-host message, same ID across senders, stale signing credential and restart.",
+          "case_admitted": false,
+          "runtime_reproduced": false
+        },
+        {
+          "event_id": "edfa97ca9c7699f5c57b",
+          "routing_key": "dtg:repository:OpenVTC/verifiable-trust-infrastructure",
+          "repository": "OpenVTC/verifiable-trust-infrastructure",
+          "previous_revision": "884c15d9ff01cb469cdcb9d1872608aef3ed94b7",
+          "revision": "c1c32bca5d36a20f933ae4ace37effb65b192bd8",
+          "event_class": "assessment-required",
+          "disposition": "decomposition_required",
+          "rationale": "Atomic store writes, protected seed migration, encrypted storage and sealed transfer v2 affect custody and effect boundaries.",
+          "related_issues": [
+            "registry#77",
+            "toolkit#1196",
+            "toolkit#827",
+            "toolkit#899",
+            "toolkit#1204"
+          ],
+          "classification_owner": "https://github.com/sankarshanmukhopadhyay/rahp-assessment-registry/issues/77",
+          "falsifier": "Test boot/restore with stale seed, concurrent revocation/use, wrong peer, partial write and rollback; distinguish cryptographic protection from policy authority.",
+          "case_admitted": false,
+          "runtime_reproduced": false
+        }
+      ]
+    }
+  ]
+}
