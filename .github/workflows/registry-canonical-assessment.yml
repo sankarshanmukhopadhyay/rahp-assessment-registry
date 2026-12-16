@@ -4,6 +4,9 @@ on:
     paths:
       - '.github/workflows/registry-canonical-assessment.yml'
       - 'ops/assessments/**'
+      - 'ops/reporting/**'
+      - 'scripts/reporting_coverage.py'
+      - 'tests/test_reporting_coverage.py'
       - 'scripts/qualify_explanatory_report.py'
       - 'tests/test_explanatory_reporting.py'
       - 'cases/dtg/ceremony-held-transition-2026-11.json'
@@ -33,6 +36,9 @@ on:
     paths:
       - '.github/workflows/registry-canonical-assessment.yml'
       - 'ops/assessments/**'
+      - 'ops/reporting/**'
+      - 'scripts/reporting_coverage.py'
+      - 'tests/test_reporting_coverage.py'
       - 'scripts/qualify_explanatory_report.py'
       - 'tests/test_explanatory_reporting.py'
       - 'cases/dtg/ceremony-held-transition-2026-11.json'
@@ -241,17 +247,15 @@ jobs:
           ref: fcf5cbe16809318b6f3375609bc307fa0c04e611
           path: toolkit-reporting
           persist-credentials: false
-      - name: Require evidence-bound explanatory report for ceremony publication
+      - name: Qualify all registered substantive assessment publications
         run: |
-          python3 scripts/qualify_explanatory_report.py \
-            --case cases/dtg/ceremony-held-transition-2026-11.json \
-            --spec ops/assessments/dtg-ceremony-held-transition.spec.json \
-            --result build/registry-assessment/ceremony-result.json \
-            --binding build/registry-assessment/ceremony-binding.json \
-            --report ops/assessments/dtg-ceremony-held-transition.report.json \
-            --toolkit toolkit-reporting \
-            --out build/registry-assessment/ceremony-explanatory-report.md
-          cp ops/assessments/dtg-ceremony-held-transition.report.json build/registry-assessment/ceremony-explanatory-report.json
+          python3 scripts/reporting_coverage.py --toolkit toolkit-reporting --results build/registry-assessment --out build/qualified-publications
+      - name: Retain qualified explanatory publications only after successful gate
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: qualified-assessment-publications
+          path: build/qualified-publications/
+          if-no-files-found: error
       - name: Retain source-pinned indeterminate run and receipt
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
