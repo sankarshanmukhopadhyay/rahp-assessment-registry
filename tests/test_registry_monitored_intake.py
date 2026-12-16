@@ -389,6 +389,24 @@ class MonitoredIntakeTests(unittest.TestCase):
                           load_issues=lambda: next(reads),
                           post=lambda _: {"number": 99, "html_url": "ignored"})
 
+    def test_outbox_workflow_receipts_are_attempt_scoped(self):
+        import yaml
+        workflow = yaml.safe_load(
+            (ROOT / ".github/workflows/registry-outbox-replay.yml").read_text())
+        qualify = workflow["jobs"]["qualify"]["steps"]
+        publish = workflow["jobs"]["publish"]["steps"]
+        uploads = [step["with"]["name"] for step in qualify
+                   if step.get("uses", "").startswith("actions/upload-artifact@")]
+        downloads = [step["with"]["name"] for step in publish
+                     if step.get("uses", "").startswith("actions/download-artifact@")]
+        expected = "registry-outbox-preflight-${{ github.run_attempt }}"
+        self.assertEqual(uploads, [expected])
+        self.assertEqual(downloads, [expected])
+        self.assertNotIn("registry-outbox-preflight", downloads)
+        self.assertEqual([step["with"]["name"] for step in publish
+                          if step.get("uses", "").startswith("actions/upload-artifact@")],
+                         ["registry-outbox-existing-owner-acknowledgment-${{ github.run_attempt }}"])
+
     def test_workflow_does_not_allow_unproven_monitored_publish(self):
         text = (ROOT / ".github/workflows/registry-outbox-replay.yml").read_text()
         self.assertIn("monitored_intake:", text)
