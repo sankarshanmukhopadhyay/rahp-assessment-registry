@@ -117,3 +117,17 @@ That is a publication-authority switch, **not** a claim that all G1–G6
 new-case execution and specialist-return gates have passed. The historical
 pilot restrictions above describe the earlier admission context and should
 not be used to re-enable Toolkit issue writers.
+
+
+## Human-explainable assessment publication (prospective)
+
+Every newly published substantive canonical assessment must use the Toolkit-owned explanatory-report/v1 contract at immutable accepted revision `fcf5cbe16809318b6f3375609bc307fa0c04e611` ([contract](https://github.com/sankarshanmukhopadhyay/rahp-toolkit/blob/fcf5cbe16809318b6f3375609bc307fa0c04e611/docs/explanatory-reporting.md)). The six dimensions are finding, practical meaning, risk and harm, mitigation, verification and accountability. A reviewer must establish substantive quality, evidence adequacy and appropriate uncertainty; structural success is not assurance.
+
+For the #132 canonical path, the workflow runs the mandatory reporting gate after execution binding, checks the authoritative open residual inventory against the specification, and invokes the pinned Toolkit validator/renderer on the actual result and source-controlled report. The generated JSON and Markdown are retained together. Missing, stale or contradictory reports fail the workflow. The existing engine pin and historical bindings remain unchanged. Historical cases are exempt until substantive reassessment. For subsequent cases, the publication owner must add the same gate to their canonical execution path and refuse substantive publication until it passes; arbitrary manual GitHub comments are not technically blocked by CI. No automatic issue writing or risk acceptance is enabled.
+
+Reference input: [ceremony explanatory report](../ops/assessments/dtg-ceremony-held-transition.report.json). Run the gate with the case, spec, actual result, execution binding, report, pinned Toolkit checkout and output path as shown in the canonical workflow. Do not derive expected finding IDs from the proposed report. A new result digest requires reviewed report requalification, not automatic rebinding.
+
+
+### Coverage enforcement
+
+The aggregate validation workflow checks every source-controlled canonical specification against the reporting inventory. Four exact historical spec/ledger pairs may replay for regression evidence only; changing them requires removing the exemption and qualifying publication. The canonical workflow validates all registered publication candidates through the common gate and retains a separate qualified-publications artifact only on success. Raw execution artifacts remain diagnostic evidence, not publication approval. New canonical specifications cannot silently omit registration. The coverage scanner recognizes the current canonical workflow command convention; changes to execution conventions require corresponding coverage validation. Source-only analysis and manual publication follow the mandatory contribution review requirements, not invented controller results.

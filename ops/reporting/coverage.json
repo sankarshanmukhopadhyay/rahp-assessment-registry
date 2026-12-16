@@ -1,0 +1,30 @@
+{
+  "schema": "rahp-registry-reporting-coverage/v1",
+  "historical_replay_only": {
+    "ops/assessments/dtg-spec-dependency-transferred.spec.json": {
+      "spec_blob": "2aae062efcc72cbbd1c723c03af05f113835f242",
+      "ledger_blob": "776f42aecc895bd52cbcabfad688b7505a0fb9af"
+    },
+    "ops/assessments/network-answer-pilot.spec.json": {
+      "spec_blob": "671bfea4fa45cf76265d4e40a1d790538bca2701",
+      "ledger_blob": "776f42aecc895bd52cbcabfad688b7505a0fb9af"
+    },
+    "ops/assessments/ondtf-emergency-authority.spec.json": {
+      "spec_blob": "61899da1586ba28b46470786ac6231563245152d",
+      "ledger_blob": "776f42aecc895bd52cbcabfad688b7505a0fb9af"
+    },
+    "ops/assessments/vti-session-refusal.spec.json": {
+      "spec_blob": "6ced39828050a4c0a725f1d0f8585aca6372d51e",
+      "ledger_blob": "776f42aecc895bd52cbcabfad688b7505a0fb9af"
+    }
+  },
+  "publication_paths": [
+    {
+      "spec": "ops/assessments/dtg-ceremony-held-transition.spec.json",
+      "case": "cases/dtg/ceremony-held-transition-2026-11.json",
+      "result": "ceremony-result.json",
+      "binding": "ceremony-binding.json",
+      "report": "ops/assessments/dtg-ceremony-held-transition.report.json"
+    }
+  ]
+}
