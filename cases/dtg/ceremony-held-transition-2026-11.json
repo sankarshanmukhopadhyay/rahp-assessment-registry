@@ -1,0 +1,94 @@
+{
+  "schema_version": "0.1.0",
+  "case_id": "RAHP-AR-DTG-0003",
+  "title": "RAHP materiality: Trust Ceremony held-transition authority and effect boundaries",
+  "subject": {
+    "system": "Trust Tasks Specification — Trust Ceremonies",
+    "domain": "dtg",
+    "scope": "Normative verdict rules 2–6; no claim of global atomicity"
+  },
+  "proposition": "At Trust Tasks Specification PR #53, assess normative verdict rules 2, 3 and 6: a consequential transition held for referral or further evidence must not interpret an approval/evidence item for a different exchange or party, stale authority, a non-allow verdict or partial execution as permission for a further effect. Assess rule 4 unknown evidence and rule 5 hold lifetime as contextual boundaries; multi-party enactment is informative, not global atomicity. Source-level controls are strengthened; implementation and runtime assurance are not established. Historic Toolkit #85 (superseded by #89) and #467/#493/#556/#600 cover earlier revisions, not this proposition. Related #690/#691/#826/#837 retain their narrower obligations. Registry #77 comment 7164185351 records falsifiers and nonduplication. No independent reviewer acceptance or RAHP determination inferred.",
+  "source": {
+    "repository": "trustoverip/dtgwg-trust-tasks-spec",
+    "revision": "26597aabe1406b9ed8035ff264cc6eadef6149f8",
+    "commit_url": "https://github.com/trustoverip/dtgwg-trust-tasks-spec/commit/26597aabe1406b9ed8035ff264cc6eadef6149f8",
+    "pull_request": "https://github.com/trustoverip/dtgwg-trust-tasks-spec/pull/53",
+    "finding_id": "9960d1ff9915877f2bea",
+    "observed_on": "2026-11-25",
+    "source_evidence_sha256": "9960d1ff9915877f2bea6c3cfd886ce5f7c6997a4e7b6fd2c290bfa8954f4613",
+    "toolkit_observation_revision": "f12762890d7aa2e3e0cce47733a85d79fa0db701"
+  },
+  "owners": {
+    "registry": "sankarshanmukhopadhyay/rahp-assessment-registry",
+    "current_active_issue": "https://github.com/sankarshanmukhopadhyay/rahp-assessment-registry/issues/132",
+    "admission": "monitored",
+    "handoff": "not_applicable",
+    "upstream": "trustoverip/dtgwg-trust-tasks-spec",
+    "execution": "sankarshanmukhopadhyay/rahp-toolkit"
+  },
+  "lifecycle": {
+    "state": "active",
+    "updated_on": "2026-12-16",
+    "reason": "Controlled monitored publication observed as unique issue #132; immediate delivery acknowledgment unresolved. Historical closed Toolkit records are not transfers."
+  },
+  "assessment": {
+    "change_classification": "strengthened",
+    "determination": "not_assessed",
+    "basis": "Source-level normative review in PR #133; no target-native evidence admitted.",
+    "independent_review": false
+  },
+  "evidence": {
+    "state": "partially_verified",
+    "sources": [
+      {
+        "url": "https://github.com/trustoverip/dtgwg-trust-tasks-spec/commit/26597aabe1406b9ed8035ff264cc6eadef6149f8",
+        "type": "upstream_commit",
+        "claim": "Normative verdict rules reviewed; not implementation evidence."
+      },
+      {
+        "url": "https://github.com/sankarshanmukhopadhyay/rahp-assessment-registry/blob/93eb3d76732a9dca56e4fad424f9b630160aff16/ops/assessments/dtg-ceremony-credential-source-review-2026-12-16.md",
+        "type": "source_review",
+        "claim": "Bounded materiality and falsifiers."
+      }
+    ],
+    "runtime_reproduced": false
+  },
+  "residuals": [
+    {
+      "id": "DTG-0003-R1",
+      "status": "open",
+      "owner": "https://github.com/sankarshanmukhopadhyay/rahp-assessment-registry/issues/132",
+      "question": "Referral approval/decline is verified evidence, not verdict; policy reevaluates and wrong referral or issuer cannot authorize effects."
+    },
+    {
+      "id": "DTG-0003-R2",
+      "status": "open",
+      "owner": "https://github.com/sankarshanmukhopadhyay/rahp-assessment-registry/issues/132",
+      "question": "Evidence binds held exchange and verified party; colliding thread IDs and nested exchanges cannot satisfy another hold."
+    },
+    {
+      "id": "DTG-0003-R3",
+      "status": "open",
+      "owner": "https://github.com/sankarshanmukhopadhyay/rahp-assessment-registry/issues/132",
+      "question": "Unknown required supporting facts without absence policy yield indeterminate/unavailable; explicit absence policies and verification failure remain distinct."
+    },
+    {
+      "id": "DTG-0003-R4",
+      "status": "open",
+      "owner": "https://github.com/sankarshanmukhopadhyay/rahp-assessment-registry/issues/132",
+      "question": "Acceptance expiry is not hold expiry; abandoned holds remain duplicate on redelivery and do not restart."
+    },
+    {
+      "id": "DTG-0003-R5",
+      "status": "open",
+      "owner": "https://github.com/sankarshanmukhopadhyay/rahp-assessment-registry/issues/132",
+      "question": "Non-allow at pre-effect recheck stops further effect; partial landed effects are accurately reported and retries do not imply authority."
+    }
+  ],
+  "reassessment": {
+    "trigger": "Pinned implementation consumer evidence, normative revision or policy/context changes affecting held transitions.",
+    "last_verified_on": "2026-12-16",
+    "not_before_evidence": true
+  },
+  "referrals": []
+}

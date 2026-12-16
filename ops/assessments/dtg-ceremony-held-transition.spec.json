@@ -1,0 +1,69 @@
+{
+  "run": {
+    "lineage_prefix": "registry:RAHP-AR-DTG-0003:26597aabe140"
+  },
+  "target": {
+    "repository": "trustoverip/dtgwg-trust-tasks-spec",
+    "revision": "26597aabe1406b9ed8035ff264cc6eadef6149f8"
+  },
+  "resources": {},
+  "subject": {
+    "type": "trust-ceremony-consumer-contract",
+    "id": "RAHP-AR-DTG-0003",
+    "components": [
+      "referral",
+      "evidence binding",
+      "hold lifecycle",
+      "pre-effect recheck",
+      "partial effects"
+    ]
+  },
+  "assurance_contract": {
+    "material": true,
+    "specialist_required": false,
+    "scope": "Normative verdict rules 2–6 at pinned specification; required evidence concerns actual implementation consumers.",
+    "non_scope": "No target implementation selected or executed, no independent assurance or global atomicity.",
+    "required_evidence": [
+      "DTG-0003-R1",
+      "DTG-0003-R2",
+      "DTG-0003-R3",
+      "DTG-0003-R4",
+      "DTG-0003-R5"
+    ],
+    "assurance_propositions": [
+      "Referral approval/decline is verified evidence, not verdict; policy reevaluates and wrong referral or issuer cannot authorize effects.",
+      "Evidence binds held exchange and verified party; colliding thread IDs and nested exchanges cannot satisfy another hold.",
+      "Unknown required supporting facts without absence policy yield indeterminate/unavailable; explicit absence policies and verification failure remain distinct.",
+      "Acceptance expiry is not hold expiry; abandoned holds remain duplicate on redelivery and do not restart.",
+      "Non-allow at pre-effect recheck stops further effect; partial landed effects are accurately reported and retries do not imply authority."
+    ],
+    "personas": [
+      "requester",
+      "referral approver",
+      "consumer operator",
+      "affected party"
+    ],
+    "scenarios": [
+      "wrong issuer with colliding thread",
+      "verified decline and reevaluation",
+      "missing external fact versus unavailable internal store",
+      "expired acceptance with live hold",
+      "abandoned hold duplicate",
+      "revocation between effects"
+    ],
+    "harms": [
+      "unauthorized effect",
+      "misattributed approval",
+      "false denial",
+      "repeated execution",
+      "concealed partial effect"
+    ],
+    "actions": [
+      {
+        "surface": "evidence-test",
+        "action": "Obtain actual consumer traces with pinned implementation, policy, verified parties and effect observations for all five residuals.",
+        "acceptance_criterion": "All required residuals receive attributable positive and adversarial evidence before determination import."
+      }
+    ]
+  }
+}
