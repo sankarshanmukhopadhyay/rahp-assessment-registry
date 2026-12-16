@@ -43,7 +43,43 @@ class QuiescenceError(ValueError):
     pass
 
 
+class InventoryDrift(QuiescenceError):
+    """A structurally valid inventory changed during enumeration."""
+
+
+MAX_INVENTORY_ATTEMPTS = 3
+
+
 def evaluate(fetch):
+    """Retry complete read-only scans on bounded inventory drift only.
+
+    Never retry away a possible active writer observed in a discarded scan.
+    A successful scan is still a point-in-time observation, not a lock.
+    """
+    for attempt in range(MAX_INVENTORY_ATTEMPTS):
+        writer_seen = False
+
+        def observe(url):
+            nonlocal writer_seen
+            response = fetch(url)
+            if isinstance(response, dict) and isinstance(response.get("workflow_runs"), list):
+                writer_seen |= any(
+                    isinstance(row, dict) and isinstance(row.get("path"), str)
+                    and row["path"] in WRITERS
+                    for row in response["workflow_runs"]
+                )
+            return response
+
+        try:
+            return _evaluate_once(observe)
+        except InventoryDrift as exc:
+            if writer_seen or attempt + 1 == MAX_INVENTORY_ATTEMPTS:
+                raise
+            print(f"Retrying complete Toolkit Actions inventory ({attempt + 2}/"
+                  f"{MAX_INVENTORY_ATTEMPTS}): {exc}", file=sys.stderr)
+
+
+def _evaluate_once(fetch):
     active = []
     checked = 0
     seen_ids = set()
@@ -62,13 +98,9 @@ def evaluate(fetch):
                 raise QuiescenceError("Toolkit Actions total_count unavailable or invalid")
             if expected_total is None:
                 expected_total = total
-            elif total != expected_total:
-                raise QuiescenceError("Toolkit Actions inventory changed during pagination")
             rows = response["workflow_runs"]
-            if len(rows) > 100 or observed + len(rows) > expected_total:
+            if len(rows) > 100 or len(rows) > total:
                 raise QuiescenceError("Toolkit Actions inventory page invalid")
-            checked += len(rows)
-            observed += len(rows)
             for run in rows:
                 if not isinstance(run, dict):
                     raise QuiescenceError("invalid active-run record")
@@ -81,9 +113,17 @@ def evaluate(fetch):
                 seen_ids.add(run_id)
                 if path in WRITERS:
                     active.append({"id": run_id, "workflow": path, "status": status})
+            # Validate returned records even on a page with a changed total.
+            # Malformed data must never be disguised as retryable drift.
+            if total != expected_total:
+                raise InventoryDrift("Toolkit Actions inventory changed during pagination")
+            if observed + len(rows) > expected_total:
+                raise QuiescenceError("Toolkit Actions inventory page invalid")
+            checked += len(rows)
+            observed += len(rows)
             if len(rows) < 100:
                 if observed != expected_total:
-                    raise QuiescenceError("incomplete Toolkit Actions run inventory")
+                    raise InventoryDrift("incomplete Toolkit Actions run inventory")
                 break
         else:
             raise QuiescenceError("Toolkit Actions inventory exceeds pagination bound")
