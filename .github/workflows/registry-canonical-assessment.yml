@@ -4,6 +4,9 @@ on:
     paths:
       - '.github/workflows/registry-canonical-assessment.yml'
       - 'ops/assessments/**'
+      - 'cases/dtg/ceremony-held-transition-2026-11.json'
+      - 'scripts/bind_monitored_execution.py'
+      - 'tests/test_monitored_execution_binding.py'
       - 'scripts/verify_registry_assessment_run.py'
       - 'tests/test_registry_assessment_run.py'
       - 'scripts/bind_registry_execution.py'
@@ -28,6 +31,9 @@ on:
     paths:
       - '.github/workflows/registry-canonical-assessment.yml'
       - 'ops/assessments/**'
+      - 'cases/dtg/ceremony-held-transition-2026-11.json'
+      - 'scripts/bind_monitored_execution.py'
+      - 'tests/test_monitored_execution_binding.py'
       - 'scripts/verify_registry_assessment_run.py'
       - 'tests/test_registry_assessment_run.py'
       - 'scripts/bind_registry_execution.py'
@@ -50,6 +56,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  issues: read
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   # Supersede stale PR runs only; never cancel evidence-bearing main/dispatch runs.
@@ -203,6 +210,26 @@ jobs:
               "controller_cutover_qualified"))
           print("Registry #88 canonical execution binding: source-qualified; no assurance import")
           PY
+      - name: Execute admitted ceremony case through canonical Toolkit controller
+        env:
+          REGISTRY_READ_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          expected=70298566dc897669e22bf37759843d6b7c0597d2
+          [[ "$(git -C toolkit rev-parse HEAD)" = "$expected" ]]
+          python3 toolkit/tools/autonomous_assurance_controller.py \
+            --spec ops/assessments/dtg-ceremony-held-transition.spec.json \
+            --ledger ops/assessments/dtg-ceremony-held-transition.ledger.json \
+            --machine-output build/registry-assessment/ceremony-result.json \
+            --human-output build/registry-assessment/ceremony-result.md
+          python3 scripts/bind_monitored_execution.py \
+            --case cases/dtg/ceremony-held-transition-2026-11.json \
+            --spec ops/assessments/dtg-ceremony-held-transition.spec.json \
+            --ledger ops/assessments/dtg-ceremony-held-transition.ledger.json \
+            --result build/registry-assessment/ceremony-result.json \
+            --toolkit-revision "$expected" \
+            --out build/registry-assessment/ceremony-binding.json
       - name: Retain source-pinned indeterminate run and receipt
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
