@@ -314,6 +314,31 @@ class MonitoredIntakeTests(unittest.TestCase):
         with self.assertRaisesRegex(monitored.MonitoredAdmissionError, "active Toolkit"):
             monitored.qualify(self.manifest, PATH, "", fetch=active)
 
+    def test_transient_run_inventory_drift_recovers_in_monitored_admission(self):
+        original = self.fetch
+        calls = []
+        def transient(url):
+            if "/actions/runs?" in url:
+                calls.append(url)
+                if len(calls) == 2:
+                    return {"total_count": 1, "workflow_runs": []}
+            return original(url)
+        receipt = monitored.run(self.manifest, PATH, "", fetch=transient)
+        self.assertEqual(receipt["state"], "qualified")
+        self.assertEqual(len(calls), 2 + len(monitored.quiescence.NONTERMINAL))
+        self.assertFalse(receipt["cross_repository_atomic_lock_proven"])
+        self.assertIsNone(receipt["assurance_determination"])
+
+    def test_persistent_run_inventory_drift_blocks_apply_before_post(self):
+        original = self.fetch
+        def incomplete(url):
+            if "/actions/runs?" in url:
+                return {"total_count": 1, "workflow_runs": []}
+            return original(url)
+        with self.assertRaisesRegex(monitored.quiescence.QuiescenceError, "incomplete"):
+            monitored.run(self.manifest, PATH, "", apply=True, fetch=incomplete,
+                          post=lambda _: self.fail("must not publish"))
+
     def test_qualified_delivery_requires_unique_owner_reread(self):
         ev = self.manifest["event"]
         issue = {"number": 93, "state": "open",

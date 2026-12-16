@@ -173,6 +173,65 @@ class ToolkitWriterQuiescenceTests(unittest.TestCase):
         self.assertEqual(receipt["checked_nonterminal_runs"], 101)
         self.assertFalse(receipt["cutover_authorized"])
 
+    def test_transient_incomplete_inventory_restarts_full_scan(self):
+        calls = []
+        def fetch(url):
+            calls.append(url)
+            if len(calls) == 2:
+                return {"total_count": 1, "workflow_runs": []}
+            return {"total_count": 0, "workflow_runs": []}
+        receipt = guard.evaluate(fetch)
+        self.assertTrue(receipt["quiescent_at_observation"])
+        self.assertEqual(len(calls), 2 + len(guard.NONTERMINAL))
+        self.assertIn("status=queued", calls[2])
+        self.assertFalse(receipt["exclusive_lock_established"])
+
+    def test_retry_exhaustion_is_bounded(self):
+        calls = []
+        def fetch(url):
+            calls.append(url)
+            return {"total_count": 1, "workflow_runs": []}
+        with self.assertRaisesRegex(guard.QuiescenceError, "incomplete"):
+            guard.evaluate(fetch)
+        self.assertEqual(len(calls), guard.MAX_INVENTORY_ATTEMPTS)
+
+    def test_writer_seen_before_drift_cannot_be_retried_away(self):
+        calls = []
+        def fetch(url):
+            calls.append(url)
+            if len(calls) == 1:
+                return {"total_count": 1, "workflow_runs": [{
+                    "id": 99, "path": ".github/workflows/instance-watch.yml",
+                    "status": "queued"}]}
+            if len(calls) == 2:
+                return {"total_count": 1, "workflow_runs": []}
+            return {"total_count": 0, "workflow_runs": []}
+        with self.assertRaises(guard.QuiescenceError):
+            guard.evaluate(fetch)
+        self.assertEqual(len(calls), 2)
+
+    def test_writer_on_drifting_page_cannot_be_retried_away(self):
+        calls = []
+        def fetch(url):
+            calls.append(url)
+            if len(calls) == 1:
+                return {"total_count": 2, "workflow_runs": [{
+                    "id": 99, "path": ".github/workflows/instance-watch.yml",
+                    "status": "queued"}]}
+            return {"total_count": 0, "workflow_runs": []}
+        with self.assertRaises(guard.QuiescenceError):
+            guard.evaluate(fetch)
+        self.assertEqual(len(calls), 1)
+
+    def test_malformed_inventory_is_not_retried(self):
+        calls = []
+        def fetch(url):
+            calls.append(url)
+            return {"total_count": True, "workflow_runs": []}
+        with self.assertRaises(guard.QuiescenceError):
+            guard.evaluate(fetch)
+        self.assertEqual(len(calls), 1)
+
     def test_inventory_is_bounded(self):
         def fetch(url):
             page = int(url.rsplit("page=", 1)[1])
